@@ -15,6 +15,17 @@ The `ts-loader` v10 beta has shipped. It's a ground-up rewrite of `ts-loader`'s 
 
 <!--truncate-->
 
+## Updated 1st December 2026: 10.0.0-beta.2
+
+[`ts-loader` 10.0.0-beta.2](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-beta.2) is now out. Where 10.0.0-beta.1 was about restoring features, this release is about making what's there faster and more dependable. At a high level:
+
+- **It's faster.** Type-checked builds of large projects are much quicker; `ts-loader` was doing work for each file that grew with the size of the project, and it now makes far fewer requests to the TypeScript process. A 4,800 file cold build went from 67s to 11s. Rebuilds in watch mode are quicker too.
+- **It's more accurate.** With webpack's persistent cache (`cache: { type: 'filesystem' }`), a build could pass with type errors in it; files taken from the cache are now type checked again. Watch mode does a better job of keeping TypeScript in step with files that are deleted, restored, or no longer bundled. And there are fixes for false errors with virtual modules and with Vue single file components.
+- **It fixes bugs.** `reportFiles` patterns with a folder in them now match on Windows, very large projects no longer hit `Maximum call stack size exceeded`, and `ts-loader` recovers properly if the TypeScript compiler process dies part way through a build.
+- **Clearer errors when your setup isn't supported.** If the installed TypeScript is older than 7.1, the error now says so and points you to `ts-loader` 9. The minimum Node.js version is now 22.12, as earlier versions can't load TypeScript's API.
+
+There's a good deal more than that; the [release notes](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-beta.2) have the full detail. If you've been testing the beta, please upgrade and let us know how you get on.
+
 ## Updated 21st November 2026: 10.0.0-beta.1
 
 [`ts-loader` 10.0.0-beta.1](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-beta.1) is now out, and this post has been updated to reflect it. The headlines:
@@ -42,7 +53,7 @@ With v10, `ts-loader` now compiles exclusively through TypeScript's native `type
 That brings with it some baseline changes:
 
 - **TypeScript 7.1+ is required** (up from 3.6.3+). Until TypeScript 7.1 has a stable release, that means the 7.1 beta or later.
-- **Node.js 22+ is required** (up from 12+). Node 12 has been end-of-life for a long time.
+- **Node.js 22.12+ is required** (up from 12+). Node 12 has been end-of-life for a long time.
 - **webpack 4 and 5 are both still supported.**
 - **`chalk` has been replaced with [`picocolors`](https://github.com/alexeyraspopov/picocolors)**, which slims down `ts-loader`'s dependencies.
 
@@ -129,7 +140,7 @@ By default `ts-loader` follows TypeScript's behaviour and considers all the file
 
 ### Removed: `ttypescript` and other classic-API compilers
 
-The `compiler` option still exists, but it must now resolve to a package that exposes a `<compiler>/sync` entry point; which is to say, TypeScript's native API. That means you can still use a TypeScript prerelease installed under an alias, but drop-in replacements for the classic compiler API, such as [`ttypescript`](https://github.com/cevek/ttypescript), are no longer supported. They patched the classic API, and the classic API isn't there any more.
+The `compiler` option still exists, but it must now resolve to a package that exposes `<compiler>/sync` and `<compiler>/fs` entry points; which is to say, TypeScript's native API. That means you can still use a TypeScript prerelease installed under an alias, but drop-in replacements for the classic compiler API, such as [`ttypescript`](https://github.com/cevek/ttypescript), are no longer supported. They patched the classic API, and the classic API isn't there any more.
 
 I'm pondering removing this before going live as I'm not sure this is a feature that is used.
 
