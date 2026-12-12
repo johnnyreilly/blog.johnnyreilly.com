@@ -15,6 +15,20 @@ The `ts-loader` v10 beta has shipped. It's a ground-up rewrite of `ts-loader`'s 
 
 <!--truncate-->
 
+## Updated 12th December 2026: 10.0.0-rc.2
+
+`ts-loader` v10 has reached release candidate. [10.0.0-rc.1](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-rc.1) moved to the [TypeScript 7.1 release candidate](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/) (the 7.1 beta is no longer supported), and removed the `getCustomTransformers`, `resolveModuleName` and `resolveTypeReferenceDirective` options, which the betas accepted and did nothing with. This post has been updated to reflect that.
+
+[`ts-loader` 10.0.0-rc.2](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-rc.2) is now out, and it's a release of fixes. At a high level:
+
+- **Type errors are more accurate.** Errors that were missed, false or reported twice have been fixed. For instance, a project file that webpack bundles without `ts-loader` is now type checked, as it is by `tsc`; and errors that TypeScript only finds when it writes declarations (such as `TS4094`) are reported.
+- **webpack's persistent cache works better.** There are more fixes for builds that take modules from the cache (`cache: { type: 'filesystem' }`), particularly with `.vue` files and files your `tsconfig.json` doesn't include.
+- **Linked packages are compiled again.** The TypeScript source of a linked package (`npm link`, a workspace package) is compiled and type checked when you import it, as in v9. Before, the build failed with "TypeScript emitted no output".
+- **`tsconfig.json` errors are reported.** Where some builds only said "error while parsing tsconfig.json", you now get the actual errors.
+- **Watch mode and `reportFiles` fixes.** Renaming or deleting a file in watch mode no longer leaves a `TS6053` error behind on every rebuild, and `reportFiles` patterns are matched against paths from webpack's `context`, as the README's example has them.
+
+The [release notes](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-rc.2) have the full detail. If you haven't tried v10 yet, now is a great time; please let us know how you get on.
+
 ## Updated 1st December 2026: 10.0.0-beta.2
 
 [`ts-loader` 10.0.0-beta.2](https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0-beta.2) is now out. Where 10.0.0-beta.1 was about restoring features, this release is about making what's there faster and more dependable. At a high level:
@@ -52,7 +66,7 @@ With v10, `ts-loader` now compiles exclusively through TypeScript's native `type
 
 That brings with it some baseline changes:
 
-- **TypeScript 7.1+ is required** (up from 3.6.3+). Until TypeScript 7.1 has a stable release, that means the 7.1 beta or later.
+- **TypeScript 7.1+ is required** (up from 3.6.3+). Until TypeScript 7.1 has a stable release, that means the 7.1 release candidate or later.
 - **Node.js 22.12+ is required** (up from 12+). Node 12 has been end-of-life for a long time.
 - **webpack 4 and 5 are both still supported.**
 - **`chalk` has been replaced with [`picocolors`](https://github.com/alexeyraspopov/picocolors)**, which slims down `ts-loader`'s dependencies.
@@ -63,16 +77,16 @@ In fact I rather enjoyed decreasing `ts-loader`'s dependencies as part of this w
 
 ## Installing the beta
 
-v10 is published under the `next` dist-tag on npm (confusingly I didn't publish it under the `beta` tag - sorry). The `latest` tag still points at v9 (currently 9.6.2), so a plain `npm install ts-loader` will keep giving you the version that works with the classic TypeScript API. To try v10, you need to ask for it explicitly, along with the TypeScript 7.1 beta:
+v10 is published under the `next` dist-tag on npm (confusingly I didn't publish it under the `beta` tag - sorry). The `latest` tag still points at v9 (currently 9.6.2), so a plain `npm install ts-loader` will keep giving you the version that works with the classic TypeScript API. To try v10, you need to ask for it explicitly, along with the TypeScript 7.1 release candidate:
 
 ```bash
-npm install ts-loader@next typescript@beta --save-dev
+npm install ts-loader@next typescript@rc --save-dev
 ```
 
 Or with pnpm: (other package managers are available)
 
 ```bash
-pnpm add -D ts-loader@next typescript@beta
+pnpm add -D ts-loader@next typescript@rc
 ```
 
 If you want to live on the edge, `typescript@next` will give you the latest TypeScript nightly. The `ts-loader` test suite runs against both a pinned TypeScript 7.1 build and `typescript@next`, so nightlies should work too.
@@ -103,7 +117,7 @@ That's it. `ts-loader` will find your `tsconfig.json` and compile through TypeSc
 
 This is a beta, and I'd really like people to try it before we go stable. The test suite is extensive, but it's not your codebase. Here's what I'd suggest:
 
-1. **Create a branch** in a project that uses `ts-loader` and install `ts-loader@next` and `typescript@beta` as above.
+1. **Create a branch** in a project that uses `ts-loader` and install `ts-loader@next` and `typescript@rc` as above.
 2. **Check your loader options** against the list of removed and unsupported features below. If you use any of them, you'll need to move that config elsewhere, or you'll find out that v10 isn't for you yet.
 3. **Run a production build** (`webpack --mode production`) and compare the output to what you got with v9. It should be functionally the same.
 4. **Run your dev workflow** - `webpack --watch` or `webpack serve` - and make a few changes. Check that rebuilds happen, that type errors show up when you introduce them, and that they go away when you fix them.
@@ -180,17 +194,17 @@ There's one nicety worth knowing about. If you use `compilerOptions` to turn off
 
 The `context` option is an absolute path that the relative paths in your TypeScript config are resolved against, rather than the directory the config file is in. That's handy if your `tsconfig.json` lives outside your project root. When `context` is set, a relative `extends` in the root config resolves against it too.
 
-## Accepted, but not supported (yet)
+## Accepted in the betas, but not supported
 
-Some options are still accepted by v10, so your config won't blow up, but they currently don't do anything. These are features where the native API doesn't yet offer what we need, or where it's not clear the feature is worth building. If the API grows support, they may come back to life; if not, they'll probably be removed before releasing 10 proper.
+During the betas, some options were still accepted by v10 but did nothing. These are features where the native API doesn't yet offer what we need, or where it's not clear the feature is worth building. As of 10.0.0-rc.1, `getCustomTransformers`, `resolveModuleName` and `resolveTypeReferenceDirective` have been removed; setting one fails the build with an "unexpected loader option" error, and a build that needs one should stay on `ts-loader` 9. `projectReferences` is still accepted, and gives a warning that it has no effect.
 
 ### `getCustomTransformers`
 
-Custom transformers let you hook into TypeScript's emit and rewrite the output. The native API doesn't expose equivalent extension points for custom transformers. It's possible it will in future, so the option has been left in place for now, but it does nothing.
+Custom transformers let you hook into TypeScript's emit and rewrite the output. The native API doesn't expose equivalent extension points for custom transformers. It's possible it will in future; if it does, the option may come back.
 
 ### `resolveModuleName` and `resolveTypeReferenceDirective`
 
-These options let you supply your own module resolution, and existed to support things like [Yarn Plug'n'Play](https://yarnpkg.com/features/pnp). The native API does have [support for custom resolvers](https://github.com/microsoft/TypeScript/pull/64299), so this one _could_ be implemented. However, it's not clear that this is a feature many `ts-loader` users actually use, so it hasn't been implemented for now. If you rely on it, please [let us know](https://github.com/TypeStrong/ts-loader/issues); that's exactly the sort of feedback the beta is for.
+These options let you supply your own module resolution, and existed to support things like [Yarn Plug'n'Play](https://yarnpkg.com/features/pnp). The native API does have [support for custom resolvers](https://github.com/microsoft/TypeScript/pull/64299), so this one _could_ be implemented. However, it's not clear that this is a feature many `ts-loader` users actually use, so it hasn't been implemented. If you rely on it, please [let us know](https://github.com/TypeStrong/ts-loader/issues); that's exactly the sort of feedback the beta is for.
 
 There is a PR that demonstrates `resolveModuleName` support: https://github.com/TypeStrong/ts-loader/pull/1715 - but I haven't decided to land it as yet. It may remain just an experiment.
 
