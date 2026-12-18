@@ -15,11 +15,11 @@ description: 'ts-loader 10 is released, built on the TypeScript 7.1 native API. 
 
 <!--truncate-->
 
-This is the follow up to [TypeScript 7.1 and the `ts-loader` v10 beta](../2026-10-24-typescript-7-1-ts-loader-beta/index.md). That post has the long version of what changed and why. This one covers the release: how to upgrade, what you get for it, and what isn't there yet.
+I wrote previously about the road to [TypeScript 7.1 and the `ts-loader` v10](../2026-10-24-typescript-7-1-ts-loader-beta/index.md). That post has the long version of what changed and why. This one covers the release: how to upgrade, what you get for it, and what isn't there yet.
 
 ## Installing
 
-The dist-tags are no longer needed. A plain install gives you v10 and TypeScript 7.1:
+Here's how to install (`ts-loader` 10 needs TypeScript 7.1.2 or later to be installed as well):
 
 ```bash
 npm install ts-loader typescript --save-dev
@@ -30,8 +30,6 @@ Or with pnpm:
 ```bash
 pnpm add -D ts-loader typescript
 ```
-
-If you were testing a prerelease, move both packages to `latest`. The TypeScript 7.1 release candidate is no longer supported; `ts-loader` 10 needs TypeScript 7.1.2 or later.
 
 Your webpack config probably doesn't need to change. This is still all there is to a minimal setup:
 
@@ -61,7 +59,7 @@ export default {
 
 TypeScript 7.0 is the odd one out. It doesn't have the classic compiler API that `ts-loader` 9 is built on, and it doesn't have the native API that `ts-loader` 10 is built on; that arrived in 7.1.
 
-v10 also needs **Node.js 22.12 or later** (v9 supported Node 12 and up). **webpack 4 and 5 are both still supported.**
+v10 also needs **Node.js 22.12 or later** (v9 supported Node 12 and up). **webpack 4 and 5 are both still supported.** (I suspect that webpack 4 is unnecessary, but it costs little; so why not.)
 
 v9 is not going anywhere. It remains the version to use with TypeScript 6 and earlier, and its README lives on at the [`v9.6.2` tag](https://github.com/TypeStrong/ts-loader/tree/v9.6.2#readme).
 
@@ -163,6 +161,9 @@ npm install fork-ts-checker-webpack-plugin@alpha --save-dev
 
 There is a complete working setup, `transpileOnly: true` with the plugin doing the type checking in a separate process, in [`examples/fork-ts-checker-webpack-plugin`](https://github.com/TypeStrong/ts-loader/tree/main/examples/fork-ts-checker-webpack-plugin).
 
+I'd expect `fork-ts-checker-webpack-plugin` to release a final version soon - but I defer to [Piotr Oleś
+](https://github.com/piotr-oles) who will no doubt ship when ready.
+
 ## How we got here
 
 In July I wrote about [migrating `ts-loader` to TypeScript 7.1 with AI](../2026-07-31-ts-loader-go/index.md): TypeScript 7 is a port of the compiler to Go, the classic JavaScript APIs that `ts-loader` had been built on for over a decade were not ported, and a new API was on its way. That post ended with a work in progress pull request and a promise to ship a new major version when the API was released.
@@ -179,7 +180,7 @@ And as with the port itself, the work was done with AI. The way of working settl
 
 ## What's next
 
-- **Content mappers**, once it is clearer what good support looks like.
+- **Content mappers**, if it becomes clear what good support would look like, we'll look into this.
 - **`resolveModuleName`**, if people need it.
 - **Your bug reports.** The test suite is extensive, but it's not your codebase.
 
