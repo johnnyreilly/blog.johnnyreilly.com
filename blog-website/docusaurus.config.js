@@ -188,8 +188,8 @@ const siteStructuredData = {
         '@type': 'ImageObject',
         inLanguage: 'en-GB',
         '@id': 'https://johnnyreilly.com/about#image',
-        url: 'https://johnnyreilly.com/img/profile-2025.jpg',
-        contentUrl: 'https://johnnyreilly.com/img/profile-2025.jpg',
+        url: 'https://johnnyreilly.com/img/profile-2026.jpg',
+        contentUrl: 'https://johnnyreilly.com/img/profile-2026.jpg',
         width: 200,
         height: 200,
         caption: 'John Reilly',
@@ -219,8 +219,8 @@ const siteStructuredData = {
         '@type': 'ImageObject',
         inLanguage: 'en-GB',
         '@id': 'https://johnnyreilly.com/#logo',
-        url: 'https://johnnyreilly.com/img/profile-2025.jpg',
-        contentUrl: 'https://johnnyreilly.com/img/profile-2025.jpg',
+        url: 'https://johnnyreilly.com/img/profile-2026.jpg',
+        contentUrl: 'https://johnnyreilly.com/img/profile-2026.jpg',
         width: 200,
         height: 200,
         caption: 'John Reilly',
@@ -495,7 +495,7 @@ const config = {
           {
             tagName: 'link',
             rel: 'icon',
-            href: '/img/profile-2025-64x64.jpg',
+            href: '/img/profile-2026-64x64.jpg',
           },
           {
             tagName: 'link',
@@ -564,12 +564,12 @@ const config = {
 
       // Relative to your site's 'static' directory.
       // Cannot be SVGs. Can be external URLs too.
-      image: 'img/profile-2025.jpg',
+      image: 'img/profile-2026.jpg',
       navbar: {
         title: 'John Reilly',
         logo: {
           alt: 'Profile picture of John Reilly',
-          src: 'img/profile-2025-64x64.jpg',
+          src: 'img/profile-2026-64x64.jpg',
           width: 32,
           height: 32,
         },
