@@ -13,7 +13,7 @@ const notMarkdownable: string[] = [];
 const author = 'johnnyreilly';
 const author_name = 'John Reilly';
 const author_url = 'https://twitter.com/johnny_reilly';
-const author_image_url = 'https://blog.johnnyreilly.com/img/profile-2025.jpg';
+const author_image_url = 'https://blog.johnnyreilly.com/img/profile-2026.jpg';
 
 async function makePostsFromXML() {
   const blogDir = path.resolve(docusaurusDirectory, 'blog');
@@ -54,7 +54,7 @@ async function deleteExistingFiles(directory: string) {
  * johnnyreilly:
  *   name: John Reilly
  *   url: https://twitter.com/johnny_reilly
- *   image_url: https://blog.johnnyreilly.com/img/profile-2025.jpg
+ *   image_url: https://blog.johnnyreilly.com/img/profile-2026.jpg
  */
 async function makeAuthorsYml(directory: string) {
   const authorsYml = `${author}:
