@@ -364,7 +364,7 @@ jobs:
 
       - name: Add Lighthouse stats as comment ✍️
         id: comment_to_pr
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           number: ${{ github.event.pull_request.number }}
           header: lighthouse
@@ -413,7 +413,7 @@ jobs:
       - name: Add structured data results as comment ✍️
         id: structured_data_comment_to_pr
         if: always()
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           number: ${{ github.event.pull_request.number }}
           header: structured_data
