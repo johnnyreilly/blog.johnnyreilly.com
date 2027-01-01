@@ -330,7 +330,7 @@ jobs:
 
       - name: Audit URLs 🧐
         id: lighthouse_audit
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: |
             ${{ needs.get_preview_url_job.outputs.preview-url }}
